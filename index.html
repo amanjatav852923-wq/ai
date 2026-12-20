@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Vyom Pro Max</title>
+<style>
+:root {
+  --bg: #07090d; --panel: #10141b; --line: #232b38; --fg: #e8edf3; --muted: #8a95a5;
+  --accent: #ff9f1c; --accent-dim: #36230a; --teal: #2ec4b6; --grid: rgba(46,196,182,.20);
+  --font-display: "Rajdhani", "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45; margin: 0;
+  padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-left, 0px)) 0 max(16px, env(safe-area-inset-right, 0px));
+}
+.app { display: flex; flex-direction: column; min-height: 100%; max-width: 720px; margin: 0 auto; }
+header { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 12px 0 10px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0; }
+h1 { font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: .24em; margin: 0; }
+.badge { font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: .14em; color: #1a1000; background: var(--accent); padding: 2px 7px; border-radius: 4px; }
+.tools { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.toggle { font: inherit; font-size: 13px; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+.toggle[aria-pressed="true"] { color: var(--fg); border-color: var(--accent); background: var(--accent-dim); }
+.hero { position: relative; height: 190px; margin-top: 12px; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); background: #090c11; -webkit-perspective: 260px; perspective: 260px; }
+.floor { position: absolute; left: -40%; right: -40%; bottom: -30px; height: 150px; -webkit-transform: rotateX(64deg); transform: rotateX(64deg); -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 30px 30px; animation: slide 2.4s linear infinite; }
+@keyframes slide { to { background-position: 0 30px, 0 0; } }
+.orb { position: absolute; left: 50%; top: 22px; width: 84px; height: 84px; margin-left: -42px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #fff1d6 0 9%, var(--accent) 30%, #7a3a00 68%, #150a00 100%);
+  box-shadow: 0 0 26px rgba(255,159,28,.55), 0 0 0 10px rgba(46,196,182,.10), 0 0 0 11px rgba(46,196,182,.35); }
+.orb.live { animation: beat 1s ease-in-out infinite; }
+@keyframes beat { 50% { -webkit-transform: scale(1.1); transform: scale(1.1); box-shadow: 0 0 44px rgba(255,159,28,.95), 0 0 0 16px rgba(46,196,182,.12), 0 0 0 17px rgba(46,196,182,.5); } }
+.label { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .12em; color: var(--teal); }
+.tabs { display: flex; gap: 6px; margin: 12px 0 0; }
+.tab { flex: 1; font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 9px 2px; cursor: pointer; min-width: 0; }
+.tab[aria-pressed="true"] { color: var(--fg); border-color: var(--teal); }
+main { flex: 1; padding: 14px 0; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.msg { max-width: 88%; padding: 10px 13px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.msg.me { align-self: flex-end; background: var(--accent-dim); border: 1px solid #6b4310; }
+.msg.ai { align-self: flex-start; background: var(--panel); border: 1px solid var(--line); }
+.links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.links a { color: #021512; background: var(--teal); text-decoration: none; font-weight: 600; font-size: 14px; padding: 7px 12px; border-radius: 6px; }
+.src { display: block; margin-top: 6px; font-size: 12px; color: var(--teal); }
+.src a { color: var(--teal); }
+.panel { padding: 14px 0; display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0; }
+.panel h2 { font-family: var(--font-display); letter-spacing: .12em; font-size: 16px; margin: 0; color: var(--muted); font-weight: 700; }
+.panel p { margin: 0; color: var(--muted); font-size: 14px; }
+.panel a { color: var(--teal); }
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.list li { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.list li label, .list li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.list li.done label { color: var(--muted); text-decoration: line-through; }
+.list li.empty { color: var(--muted); font-size: 14px; }
+.list input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.del { font: inherit; font-size: 12px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 5px; padding: 3px 9px; cursor: pointer; flex: none; }
+.addrow { display: flex; gap: 8px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field span { font-size: 13px; color: var(--muted); }
+footer { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0 max(12px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
+.chip { flex: none; font: inherit; font-size: 14px; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 7px 13px; cursor: pointer; white-space: nowrap; }
+.hint { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+.row { display: flex; gap: 8px; align-items: stretch; }
+textarea, input[type="text"], input[type="password"], select { flex: 1; min-width: 0; font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; }
+textarea { resize: none; height: 46px; }
+input[type="text"], input[type="password"], select { height: 44px; }
+textarea:focus, input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+.btn { font: inherit; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); padding: 0 14px; cursor: pointer; min-width: 52px; min-height: 44px; }
+.btn.go { background: var(--accent); border-color: var(--accent); color: #1a1000; }
+.btn.live { background: var(--teal); border-color: var(--teal); color: #021512; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .floor, .orb.live { animation: none; } }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&family=Inter:wght@400;600&display=swap">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><h1>VYOM</h1><span class="badge">PRO MAX</span></div>
+    <div class="tools">
+      <button class="toggle" id="tSpeak" type="button" aria-pressed="true">Awaaz</button>
+      <button class="toggle" id="tSearch" type="button" aria-pressed="false">Live web</button>
+      <button class="toggle" id="tWake" type="button" aria-pressed="false">Hey Vyom</button>
+    </div>
+  </header>
+
+  <div class="hero" aria-hidden="true">
+    <div class="floor"></div>
+    <div class="orb" id="orb"></div>
+    <div class="label" id="status">VYOM // ONLINE</div>
+  </div>
+
+  <div class="tabs" role="group" aria-label="Sections">
+    <button class="tab" id="tabChat" type="button" aria-pressed="true">Chat</button>
+    <button class="tab" id="tabKaam" type="button" aria-pressed="false">Kaam (0)</button>
+    <button class="tab" id="tabYaad" type="button" aria-pressed="false">Yaad (0)</button>
+    <button class="tab" id="tabSet" type="button" aria-pressed="false">Setting</button>
+  </div>
+
+  <main id="log" aria-live="polite"></main>
+
+  <section class="panel" id="pKaam" hidden>
+    <h2>MERE KAAM</h2>
+    <div class="addrow"><input type="text" id="taskIn" placeholder="Naya kaam likho..." aria-label="Naya kaam"><button class="btn go" id="taskAdd" type="button">Jodo</button></div>
+    <ul class="list" id="taskList"></ul>
+  </section>
+
+  <section class="panel" id="pYaad" hidden>
+    <h2>YAAD RAKHA HUA</h2>
+    <div class="addrow"><input type="text" id="noteIn" placeholder="Kuch yaad rakhwao..." aria-label="Nayi yaad"><button class="btn go" id="noteAdd" type="button">Save</button></div>
+    <ul class="list" id="noteList"></ul>
+  </section>
+
+  <section class="panel" id="pSet" hidden>
+    <h2>SETTING</h2>
+    <p>Vyom ka dimaag Google Gemini hai. Free key yahan se banao: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> (Create API key dabao, key copy karo).</p>
+    <label class="field"><span>Gemini API key</span><input type="password" id="keyIn" autocomplete="off" placeholder="AIza..."></label>
+    <label class="field"><span>Model</span>
+      <select id="modelSel">
+        <option value="gemini-2.5-flash">gemini-2.5-flash (behtar)</option>
+        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (limit khatam ho to)</option>
+      </select>
+    </label>
+    <div class="addrow"><button class="btn go" id="keySave" type="button">Save karo</button><button class="btn" id="keyTest" type="button">Test</button></div>
+    <p id="setMsg"></p>
+    <p>Key sirf is phone ke browser mein save hoti hai. Kisi ko share mat karna.</p>
+  </section>
+
+  <footer>
+    <div class="chips" id="chips"></div>
+    <p class="hint" id="hint">Mic dabao aur bolo. "Hey Vyom" chalu karoge to screen on rakhni padegi.</p>
+    <div class="row">
+      <button class="btn" id="mic" type="button" aria-label="Bolo">Mic</button>
+      <textarea id="box" rows="1" placeholder="Vyom se kuch bhi kaho..." aria-label="Message"></textarea>
+      <button class="btn go" id="send" type="button">Bhejo</button>
+      <button class="btn" id="stop" type="button" hidden>Roko</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var log = $('log'), box = $('box'), sendB = $('send'), stopB = $('stop'), micB = $('mic');
+  var orb = $('orb'), statusEl = $('status'), tSpeak = $('tSpeak'), tSearch = $('tSearch'), tWake = $('tWake');
+  var cfg = { key: '', model: 'gemini-2.5-flash' };
+  var notes = [], tasks = [], hist = [];
+  var busy = false, speaking = false, ctl = null, speakOn = true, searchOn = false;
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null, mode = 'off', wakeOn = false, awaitingCmd = false, listening = false;
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  try { var c = JSON.parse(lsGet('vyom-cfg') || 'null'); if (c) { cfg.key = c.key || ''; cfg.model = c.model || cfg.model; } } catch (e) {}
+  try { var d = JSON.parse(lsGet('vyom-data') || 'null'); if (d) { notes = d.notes || []; tasks = d.tasks || []; } } catch (e) {}
+  function saveData() { lsSet('vyom-data', JSON.stringify({ notes: notes, tasks: tasks })); }
+
+  function addMsg(who, text) {
+    var el = document.createElement('div'); el.className = 'msg ' + who; el.textContent = text;
+    log.appendChild(el); window.scrollTo(0, document.body.scrollHeight); return el;
+  }
+  function refreshOrb() {
+    orb.className = 'orb' + (busy || speaking || listening ? ' live' : '');
+    statusEl.textContent = busy ? 'VYOM // THINKING' : speaking ? 'VYOM // SPEAKING' : listening ? 'VYOM // LISTENING' : 'VYOM // ONLINE';
+  }
+  function setBusy(b) { busy = b; sendB.hidden = b; stopB.hidden = !b; refreshOrb(); }
+
+  /* Tabs */
+  function showTab(n) {
+    log.hidden = n !== 'chat'; $('pKaam').hidden = n !== 'kaam'; $('pYaad').hidden = n !== 'yaad'; $('pSet').hidden = n !== 'set';
+    ['Chat', 'Kaam', 'Yaad', 'Set'].forEach(function (t) { $('tab' + t).setAttribute('aria-pressed', String(t.toLowerCase() === n)); });
+  }
+  $('tabChat').onclick = function () { showTab('chat'); };
+  $('tabKaam').onclick = function () { showTab('kaam'); };
+  $('tabYaad').onclick = function () { showTab('yaad'); };
+  $('tabSet').onclick = function () { showTab('set'); };
+
+  /* Tasks and notes */
+  function mkDel(fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'del'; b.textContent = 'Hatao'; b.onclick = fn; return b; }
+  function renderTasks() {
+    var ul = $('taskList'); ul.textContent = ''; var pending = 0;
+    if (!tasks.length) { var e = document.createElement('li'); e.className = 'empty'; e.textContent = 'Koi kaam nahi. Bolo: "Kaam jodo kal bijli ka bill bharna".'; ul.appendChild(e); }
+    tasks.forEach(function (t, i) {
+      if (!t.done) pending++;
+      var li = document.createElement('li'); li.className = t.done ? 'done' : '';
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'tk' + t.id; cb.checked = !!t.done;
+      cb.onchange = function () { t.done = cb.checked; saveData(); renderTasks(); };
+      var lb = document.createElement('label'); lb.setAttribute('for', 'tk' + t.id); lb.textContent = t.t;
+      li.appendChild(cb); li.appendChild(lb); li.appendChild(mkDel(function () { tasks.splice(i, 1); saveData(); renderTasks(); }));
+      ul.appendChild(li);
+    });
+    $('tabKaam').textContent = 'Kaam (' + pending + ')';
+  }
+  function renderNotes() {
+    var ul = $('noteList'); ul.textContent = '';
+    if (!notes.length) { var e = document.createElement('li'); e.className = 'empty'; e.textContent = 'Abhi kuch nahi. Bolo: "Yaad rakho meri behen ka birthday 12 March ko hai".'; ul.appendChild(e); }
+    notes.forEach(function (n, i) {
+      var li = document.createElement('li'); var s = document.createElement('span'); s.textContent = n; li.appendChild(s);
+      li.appendChild(mkDel(function () { notes.splice(i, 1); saveData(); renderNotes(); })); ul.appendChild(li);
+    });
+    $('tabYaad').textContent = 'Yaad (' + notes.length + ')';
+  }
+  function addTask(t) { t = String(t || '').trim(); if (!t) return false; tasks.push({ id: String(Date.now()) + tasks.length, t: t, done: false }); saveData(); renderTasks(); return true; }
+  function addNote(t) { t = String(t || '').trim(); if (!t) return false; notes.push(t); saveData(); renderNotes(); return true; }
+  $('taskAdd').onclick = function () { if (addTask($('taskIn').value)) $('taskIn').value = ''; };
+  $('taskIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('taskAdd').click(); });
+  $('noteAdd').onclick = function () { if (addNote($('noteIn').value)) $('noteIn').value = ''; };
+  $('noteIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('noteAdd').click(); });
+
+  /* Settings */
+  $('keyIn').value = cfg.key; $('modelSel').value = cfg.model;
+  function saveCfg() { cfg.key = $('keyIn').value.replace(/\s|["']/g, ''); cfg.model = $('modelSel').value; lsSet('vyom-cfg', JSON.stringify(cfg)); $('keyIn').value = cfg.key; }
+  $('keySave').onclick = function () { saveCfg(); $('setMsg').textContent = cfg.key ? 'Save ho gaya. Ab Test dabao.' : 'Pehle key daalo.'; };
+  $('keyTest').onclick = function () {
+    saveCfg();
+    if (!cfg.key) { $('setMsg').textContent = 'Pehle key daalo.'; return; }
+    $('setMsg').textContent = 'Test ho raha hai...';
+    callGemini([{ role: 'user', parts: [{ text: 'Sirf ek shabd mein jawab do: ok' }] }], {}).then(function () { $('setMsg').textContent = 'Sab theek hai. Key chal rahi hai.'; })
+      .catch(function (e) { $('setMsg').textContent = friendly(e); });
+  };
+
+  /* Speech out */
+  function speak(t) {
+    if (!speakOn || !window.speechSynthesis || !window.SpeechSynthesisUtterance) { afterSpeak(); return; }
+    try {
+      stopRec(true);
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(t.replace(/[*_`#>]/g, '').replace(/https?:\/\/\S+/g, '').trim());
+      u.lang = 'hi-IN';
+      var vs = window.speechSynthesis.getVoices() || [];
+      for (var i = 0; i < vs.length; i++) { if (/^hi/i.test(vs[i].lang)) { u.voice = vs[i]; break; } }
+      u.onstart = function () { speaking = true; refreshOrb(); };
+      u.onend = u.onerror = function () { speaking = false; refreshOrb(); afterSpeak(); };
+      window.speechSynthesis.speak(u);
+    } catch (e) { afterSpeak(); }
+  }
+  function afterSpeak() { if (wakeOn && !busy) startRec('wake'); }
+
+  /* Speech in */
+  function stopRec(quiet) {
+    if (!rec) return;
+    var r = rec; rec = null; r.onend = null; r.onresult = null; r.onerror = null;
+    try { r.abort(); } catch (e) {}
+    listening = false; micB.className = 'btn'; micB.textContent = 'Mic'; if (!quiet) mode = 'off'; refreshOrb();
+  }
+  function startRec(m) {
+    if (!SR) { $('hint').textContent = 'Is browser mein mic nahi chalta. Chrome use karo ya keyboard ke mic se bolo.'; return; }
+    stopRec(true); mode = m;
+    var r = new SR(); rec = r;
+    r.lang = 'hi-IN'; r.continuous = m === 'wake'; r.interimResults = true;
+    r.onresult = function (ev) {
+      var interim = '', fin = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var res = ev.results[i]; if (!res[0]) continue;
+        if (res.isFinal) fin += res[0].transcript; else interim += res[0].transcript;
+      }
+      if (mode === 'ptt') { box.value = (fin || interim).trim(); }
+      else if (fin) { onWake(fin.trim()); }
+    };
+    r.onerror = function (e) {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+        wakeOn = false; tWake.setAttribute('aria-pressed', 'false'); stopRec();
+        $('hint').textContent = 'Mic ki permission nahi mili. Chrome ki site settings mein Microphone Allow karo.';
+      }
+    };
+    r.onend = function () {
+      listening = false; micB.className = 'btn'; micB.textContent = 'Mic'; refreshOrb();
+      if (rec !== r) return; rec = null;
+      if (mode === 'ptt') { var t = box.value.trim(); if (t) ask(t); }
+      else if (mode === 'wake' && wakeOn && !busy && !speaking) { setTimeout(function () { if (wakeOn && !rec && !busy && !speaking) startRec('wake'); }, 400); }
+    };
+    try { r.start(); listening = true; if (m === 'ptt') { micB.className = 'btn live'; micB.textContent = 'Sun raha'; } refreshOrb(); }
+    catch (e) { rec = null; }
+  }
+  var WAKE = /(vyom|vyoma|byom|biyom|ultron|alter on|vayom)/i;
+  function onWake(text) {
+    if (busy) return;
+    var m = text.match(WAKE);
+    if (m) {
+      var rest = text.slice(m.index + m[0].length).replace(/^[\s,.\-]+/, '');
+      if (rest) { awaitingCmd = false; ask(rest); }
+      else { awaitingCmd = true; var g = 'Haan boss, boliye?'; addMsg('ai', g); speak(g); }
+    } else if (awaitingCmd && text) { awaitingCmd = false; ask(text); }
+  }
+  micB.onclick = function () { if (listening && mode === 'ptt') { try { rec.stop(); } catch (e) {} return; } wakeOn = false; tWake.setAttribute('aria-pressed', 'false'); window.speechSynthesis && window.speechSynthesis.cancel(); startRec('ptt'); };
+  tWake.onclick = function () {
+    wakeOn = !wakeOn; tWake.setAttribute('aria-pressed', String(wakeOn));
+    if (wakeOn) { $('hint').textContent = '"Hey Vyom" suna ja raha hai. Screen on rakho aur Chrome khula rakho.'; startRec('wake'); }
+    else { stopRec(); $('hint').textContent = 'Mic dabao aur bolo.'; }
+  };
+
+  /* Brain: Gemini REST */
+  function systemText() {
+    var now = new Date().toLocaleString('en-IN', { dateStyle: 'full', timeStyle: 'short' });
+    var open = tasks.filter(function (t) { return !t.done; }).map(function (t) { return t.t; });
+    return 'Tum VYOM ho, ek smart aur witty personal assistant (Jarvis jaisa, usse behtar) jo user ke phone par chalta hai. ' +
+      'User ko hamesha "boss" bulao. Jawab Hinglish mein (Roman letters mein Hindi), chhote aur seedhe, zyada se zyada 4 vaakya jab tak lamba na maange. ' +
+      'Markdown, bullets aur emoji mat use karo, kyunki jawab bol kar sunaya jata hai. English mein poochhe to English mein jawab do. ' +
+      'Abhi ki date aur time: ' + now + '. ' +
+      'Tum phone ke apps ya settings seedha control nahi kar sakte; aisa maange to saaf bolo aur steps batao. ' +
+      'Agar user kaam jodne, kaam poora hone, kuch yaad rakhne, ya WhatsApp, YouTube, Maps, Google kholne ko kahe to diye gaye tools use karo. ' +
+      (open.length ? 'User ke baaki kaam: ' + open.join(' | ') + '. ' : 'User ke koi baaki kaam nahi hain. ') +
+      (notes.length ? 'User ne ye yaad rakhne ko kaha hai: ' + notes.join(' | ') + '. ' : '');
+  }
+  function declarations() {
+    return [{ functionDeclarations: [
+      { name: 'add_task', description: "Add one item to the user's to-do list.", parameters: { type: 'OBJECT', properties: { title: { type: 'STRING' } }, required: ['title'] } },
+      { name: 'complete_task', description: 'Mark a to-do item done. Pass a few words from its title.', parameters: { type: 'OBJECT', properties: { match: { type: 'STRING' } }, required: ['match'] } },
+      { name: 'remember', description: 'Save a fact about the user to long-term memory (name, likes, dates).', parameters: { type: 'OBJECT', properties: { fact: { type: 'STRING' } }, required: ['fact'] } },
+      { name: 'make_link', description: 'Make a tappable button that opens WhatsApp (phone with country code, digits only, plus optional text), a YouTube search, a Google Maps search, or a Google search (query).',
+        parameters: { type: 'OBJECT', properties: { kind: { type: 'STRING', enum: ['whatsapp', 'youtube', 'maps', 'google'] }, query: { type: 'STRING' }, phone: { type: 'STRING' } }, required: ['kind'] } }
+    ] }];
+  }
+  function runTool(name, a, links) {
+    a = a || {};
+    if (name === 'add_task') return addTask(a.title) ? { result: 'added' } : { error: 'empty title' };
+    if (name === 'remember') return addNote(a.fact) ? { result: 'saved' } : { error: 'empty fact' };
+    if (name === 'complete_task') {
+      var m = String(a.match || '').toLowerCase();
+      for (var k = 0; k < tasks.length; k++) if (!tasks[k].done && tasks[k].t.toLowerCase().indexOf(m) !== -1) { tasks[k].done = true; saveData(); renderTasks(); return { result: 'done: ' + tasks[k].t }; }
+      return { error: 'no matching open task' };
+    }
+    if (name === 'make_link') {
+      var q = encodeURIComponent(String(a.query || '')), url, label;
+      if (a.kind === 'whatsapp') {
+        var p = String(a.phone || '').replace(/\D/g, '');
+        if (p.length < 8 || p.length > 15) return { error: 'need phone number with country code' };
+        url = 'https://wa.me/' + p + (a.query ? '?text=' + q : ''); label = 'WhatsApp kholo';
+      } else if (a.kind === 'youtube') { url = 'https://www.youtube.com/results?search_query=' + q; label = 'YouTube par dekho'; }
+      else if (a.kind === 'maps') { url = 'https://www.google.com/maps/search/?api=1&query=' + q; label = 'Maps kholo'; }
+      else { url = 'https://www.google.com/search?q=' + q; label = 'Google par dekho'; }
+      links.push({ url: url, label: label }); return { result: 'button ready' };
+    }
+    return { error: 'unknown tool' };
+  }
+  function callGemini(contents, o) {
+    var body = { contents: contents };
+    if (o.system) body.systemInstruction = { parts: [{ text: o.system }] };
+    if (o.tools) body.tools = o.tools;
+    return fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(cfg.model) + ':generateContent', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.key },
+      body: JSON.stringify(body), signal: o.signal
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) { var err = new Error((j.error && j.error.message) || 'HTTP ' + r.status); err.status = r.status; throw err; }
+        return j;
+      });
+    });
+  }
+  function friendly(e) {
+    if (e && e.name === 'AbortError') return 'Roka gaya.';
+    var s = e && e.status;
+    if (s === 400 || s === 403) return 'API key galat ya band lag rahi hai. Setting mein key dobara copy karke daalo (aage-peeche space nahi).';
+    if (s === 429) return 'Free limit khatam. Thodi der baad try karo, ya Setting mein gemini-2.5-flash-lite chuno.';
+    if (s >= 500) return 'Google ka server abhi busy hai. Thodi der baad try karo.';
+    return 'Net ya connection ki dikkat hai. Dobara try karo.';
+  }
+
+  function ask(raw, o) {
+    o = o || {};
+    var text = (raw || '').trim();
+    if (!text || busy) return;
+    box.value = ''; showTab('chat'); addMsg('me', text);
+    var m = text.match(/^(yaad rakho|yaad rakh|remember)\s*[:,\-]?\s*(.+)$/i);
+    var tm = text.match(/^(kaam jodo|kaam add|task add|add task|todo)\s*[:,\-]?\s*(.+)$/i);
+    if (m || tm) {
+      var item = (m || tm)[2].trim(); if (m) addNote(item); else addTask(item);
+      var ok = m ? 'Theek hai boss, yaad rakh liya: ' + item : 'Ho gaya boss, kaam jod diya: ' + item;
+      addMsg('ai', ok); speak(ok); return;
+    }
+    if (!cfg.key) { var nk = 'Boss, pehle Setting mein Gemini key daalo. Free milti hai.'; addMsg('ai', nk); showTab('set'); return; }
+
+    var useSearch = !!(o.search || searchOn);
+    var links = [];
+    setBusy(true);
+    var bubble = addMsg('ai', 'Soch raha hoon...');
+    var contents = hist.slice(-12).concat([{ role: 'user', parts: [{ text: text }] }]);
+    ctl = new AbortController();
+    var base = { system: systemText(), tools: useSearch ? [{ google_search: {} }] : declarations(), signal: ctl.signal };
+
+    function round(n) {
+      return callGemini(contents, base).then(function (j) {
+        var cand = j.candidates && j.candidates[0];
+        var parts = (cand && cand.content && cand.content.parts) || [];
+        var calls = parts.filter(function (p) { return p.functionCall; });
+        if (calls.length && n < 4) {
+          contents.push({ role: 'model', parts: parts });
+          contents.push({ role: 'user', parts: calls.map(function (p) {
+            return { functionResponse: { name: p.functionCall.name, response: runTool(p.functionCall.name, p.functionCall.args, links) } };
+          }) });
+          return round(n + 1);
+        }
+        var out = parts.filter(function (p) { return p.text && !p.thought; }).map(function (p) { return p.text; }).join('').trim();
+        return { text: out, cand: cand };
+      });
+    }
+    round(0).then(function (r) {
+      var out = r.text || (links.length ? 'Ye lo boss.' : 'Boss, is baar kuch jawab nahi aaya. Dobara poochho.');
+      bubble.textContent = out;
+      hist.push({ role: 'user', parts: [{ text: text }] }, { role: 'model', parts: [{ text: out }] });
+      if (links.length) {
+        var wrap = document.createElement('div'); wrap.className = 'links';
+        links.forEach(function (l) { var a = document.createElement('a'); a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = l.label; wrap.appendChild(a); });
+        bubble.appendChild(wrap);
+      }
+      var gc = r.cand && r.cand.groundingMetadata && r.cand.groundingMetadata.groundingChunks;
+      if (gc && gc.length) {
+        var s = document.createElement('span'); s.className = 'src'; s.appendChild(document.createTextNode('Source: ')); var n = 0;
+        gc.slice(0, 3).forEach(function (c) {
+          if (!c.web || !/^https:\/\//.test(c.web.uri)) return;
+          var a = document.createElement('a'); a.href = c.web.uri; a.target = '_blank'; a.rel = 'noopener'; a.textContent = c.web.title || c.web.uri;
+          if (n++) s.appendChild(document.createTextNode(' | ')); s.appendChild(a);
+        });
+        if (n) bubble.appendChild(s);
+      }
+      setBusy(false); ctl = null; speak(out);
+    }).catch(function (e) {
+      bubble.textContent = friendly(e); setBusy(false); ctl = null; afterSpeak();
+    });
+  }
+
+  sendB.onclick = function () { stopRec(); ask(box.value); };
+  stopB.onclick = function () { if (ctl) ctl.abort(); if (window.speechSynthesis) window.speechSynthesis.cancel(); };
+  box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendB.click(); } });
+  tSpeak.onclick = function () { speakOn = !speakOn; tSpeak.setAttribute('aria-pressed', String(speakOn)); if (!speakOn && window.speechSynthesis) window.speechSynthesis.cancel(); };
+  tSearch.onclick = function () { searchOn = !searchOn; tSearch.setAttribute('aria-pressed', String(searchOn)); };
+
+  [['Subah ki briefing', 'Boss ke liye subah ki briefing do: aaj ka mausam (shehar nahi pata to India ka general), mere baaki kaam, aur 3 badi khabrein. Chhota rakho.', true],
+   ['Mere kaam kya hain?', 'Mere baaki kaam batao aur batao pehle kya karun.', false],
+   ['Share ka bhav', 'Reliance aur Tata Motors ke share ka abhi ka price aur aaj ka change batao.', true],
+   ['Reel ka idea', 'Mujhe ek chhote video (reel) ka idea do, script aur caption ke saath.', false]
+  ].forEach(function (q) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = q[0];
+    b.onclick = function () { ask(q[1], { search: q[2] }); }; $('chips').appendChild(b);
+  });
+
+  renderTasks(); renderNotes();
+  if (!SR) { micB.hidden = true; tWake.hidden = true; $('hint').textContent = 'Is browser mein mic nahi chalta. Chrome use karo ya keyboard ke mic se bolo.'; }
+  addMsg('ai', cfg.key ? 'Haan boss, boliye?' : 'Namaste boss. Shuru karne ke liye Setting mein apni free Gemini key daalo.');
+  if (!cfg.key) showTab('set');
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
+})();
+</script>
+</body>
+</html>
